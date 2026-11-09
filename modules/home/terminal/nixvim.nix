@@ -62,6 +62,10 @@
             foldlevel = 99;
             foldlevelstart = 99;
             foldenable = true;
+
+            updatetime = 200;
+            confirm = true;
+            termguicolors = true;
         };
 
         # wraping paragraphs in .md files
@@ -76,9 +80,6 @@
         globals = {
             mapleader = " ";
             maplocalleader = " ";
-            foldlevel = 99;
-            foldlevelstart = 99;
-            foldenable = true;
         };
         lsp = {
             servers = {
@@ -654,7 +655,7 @@
                 mode = "n";
                 key = "<leader>tt";
                 action = ''
-                    <cmd>ToggleTerm<CR>>
+                    <cmd>ToggleTerm<CR>
                 '';
                 options.desc = "Toggle terminal";
             }

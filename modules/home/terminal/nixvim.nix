@@ -651,7 +651,7 @@
                 mode = "n";
                 key = "<leader>tt";
                 action = ''
-                    <cmd>toggleterm<CR><cmd>ToggleTerm<CR>
+                    <cmd>ToggleTerm<CR>>
                 '';
                 options.desc = "Toggle terminal";
             }

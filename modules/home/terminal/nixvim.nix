@@ -35,9 +35,12 @@
             softtabstop = -1;
             expandtab = true;
 
-            # automatic formatting
+            # indent settings
             smartindent = true;
+
+            # search settings
             smartcase = true;
+            ignorecase = true;
 
             # minimal number of screen lines to keep above and below the cursor
             scrolloff = 999;

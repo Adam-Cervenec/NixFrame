@@ -61,6 +61,7 @@ in
                 profileNames = [ "default" ];
             };
             waybar.enable = false;
+            rofi.enable = false;
         };
 
         cursor = {

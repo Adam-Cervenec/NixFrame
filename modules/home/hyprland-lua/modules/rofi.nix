@@ -22,5 +22,7 @@
             case-sensitive = false;
             modi = "drun,calc";
         };
+
+        theme = ./theme.rasi;
     };
 }

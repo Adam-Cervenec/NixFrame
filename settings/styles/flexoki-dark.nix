@@ -1,6 +1,6 @@
 {
     style = {
-        base16 = "flexoki-dark";
+        base16 = "summerfruit-dark";
         polarity = "dark";
 
         fonts = {

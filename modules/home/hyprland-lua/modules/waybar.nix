@@ -5,7 +5,12 @@ let
     style = myHost.style;
     #stylix = device.modules.stylix;
 
-    color = name: "#${config.lib.stylix.colors.${style.colors.${name}}}";
+    color =
+        name:
+        let
+            paletteName = style.colors.${name} or name;
+        in
+        "#${config.lib.stylix.colors.${paletteName}}";
 in
 {
     programs.waybar = {
@@ -16,8 +21,8 @@ in
             mainBar = {
                 layer = "top";
                 position = "top";
-                margin-top = 4;
-                height = 25;
+                margin-top = 0;
+                height = 40;
                 output = monitors;
 
                 modules-left = [
@@ -227,73 +232,203 @@ in
 
         style = ''
             * {
-              border: none;
-              border-radius: 0;
-              font-size: ${builtins.toString style.fonts.size.waybar}px;
-              min-height: 0;
-              margin: 0;
-              padding: 0;
+                border: none;
+                border-radius: 0;
+                font-size: ${builtins.toString style.fonts.size.waybar}px;
+                font-weight: 500;
+                min-height: 0;
+                margin: 0;
+                padding: 0;
             }
 
             window#waybar {
-              background: transparent;
-              color: ${color "foreground"};
+                background: ${color "surface"};
+                color: ${color "foreground"};
             }
 
+            /* ========================================
+               MODULE GROUPS
+               ======================================== */
+
+            .modules-left,
+            .modules-center,
+            .modules-right {
+                padding: 0 8px;
+            }
+
+            /* ========================================
+               LEFT: SYSTEM MONITORING
+               ======================================== */
+
+            #cpu,
+            #memory,
+            #disk {
+                background: transparent;
+                color: ${color "foreground"};
+                padding: 0 7px;
+                margin: 0;
+            }
+
+            #cpu {
+                color: ${color "foreground"};
+            }
+
+            #memory {
+                color: ${color "foreground"};
+            }
+
+            #disk {
+                color: ${color "foreground"};
+            }
+
+            #submap {
+                color: ${color "foreground"};
+                font-weight: 700;
+                padding: 0 10px;
+                margin-left: 8px;
+                border-left: 1px solid ${color "separator"};
+            }
+
+            /* ========================================
+               CENTER: WORKSPACES
+               ======================================== */
+
+            #workspaces {
+                background: transparent;
+                margin: 0 8px;
+            }
 
             #workspaces button {
-              transition: all 300ms ease-in-out;
-              background: ${color "background"};
-              color: ${color "primary"};
-              padding: 0 4px;
-              margin: 0 2px;
-              font-weight: 400;
+                background: transparent;
+                color: ${color "base04"};
+                padding: 0 9px;
+                margin: 0 2px;
+                border-radius: 8px;
+                font-weight: 500;
+                transition: all 200ms ease-in-out;
+            }
 
-              border-radius: 666px;
-              border: 3px solid ${color "primary"};
+            #workspaces button:hover {
+                background: ${color "base02"};
+                color: ${color "foreground"};
             }
 
             #workspaces button.active {
-              min-width: 40px;
-              background: ${color "background"};
-              color: ${color "foreground"};
-              font-weight: 900;
-
-              border: 3px solid ${color "special"};
+                background: ${color "primary"};
+                color: ${color "surface"};
+                font-weight: 900;
+                padding: 0 14px;
+                border-radius: 8px;
             }
 
-
-            #clock,  #language, #wireplumber, #network, #battery, #cpu, #memory, #disk, #submap, #power-profiles-daemon {
-              transition: all 600ms ease-in-out;
-
-              font-weight: 500;
-              background: ${color "background"};
-              color: ${color "foreground"};
-              padding: 0 15px;
-              margin: 0 2px;
-              border-radius: 11px;
-              border: 3px solid ${color "primary"};
+            #workspaces button.urgent {
+                background: ${color "warning"};
+                color: ${color "surface"};
             }
 
-            #wireplumber:hover, #network:hover {
-              background: ${color "foreground"};
-              color: ${color "background"};
-              border: 3px solid ${color "special"};
+            /* ========================================
+               RIGHT: SYSTEM STATUS
+               ======================================== */
+
+            #tray,
+            #battery,
+            #power-profiles-daemon,
+            #network,
+            #wireplumber,
+            #language,
+            #clock {
+                background: transparent;
+                color: ${color "foreground"};
+                padding: 0 8px;
+                margin: 0;
             }
 
-            #battery.warning, #cpu.warning, #ram.warning, #disk.warning, #power-profiles-daemon.balanced {
-              background: ${color "background"};
-              color: ${color "secondary"};
-              border: 3px solid ${color "secondary"};
+            /* Battery and power */
+
+            #battery {
+                color: ${color "foreground"};
+                padding-left: 10px;
             }
 
-            #network.disconnected, #wireplumber.muted, #battery.critical, #cpu.critical, #ram.critical, #disk.critical, #power-profiles-daemon.performance {
-              background: ${color "background"};
-              color: ${color "warning"};
-              border: 3px solid ${color "warning"};
+            #power-profiles-daemon {
+                color: ${color "foreground"};
             }
 
+            #power-profiles-daemon.power-saver {
+                color: ${color "foreground"};
+            }
 
+            #power-profiles-daemon.balanced {
+                color: ${color "primary"};
+            }
+
+            #power-profiles-daemon.performance {
+                color: ${color "special"};
+            }
+
+            /* Network and audio */
+
+            #network {
+                padding-left: 12px;
+                margin-left: 5px;
+                border-left: 1px solid ${color "separator"};
+            }
+
+            #wireplumber {
+                color: ${color "foreground"};
+            }
+
+            #network:hover,
+            #wireplumber:hover {
+                color: ${color "foreground"};
+            }
+
+            /* Language and clock */
+
+            #language {
+                color: ${color "foreground"};
+                padding-left: 12px;
+                margin-left: 5px;
+                border-left: 1px solid ${color "separator"};
+            }
+
+            #clock {
+                color: ${color "foreground"};
+                font-weight: 700;
+                padding-left: 10px;
+            }
+
+            /* ========================================
+               WARNINGS
+               ======================================== */
+
+            #battery.warning,
+            #cpu.warning,
+            #memory.warning,
+            #disk.warning {
+                color: ${color "secondary"};
+            }
+
+            #network.disconnected,
+            #wireplumber.muted,
+            #battery.critical,
+            #cpu.critical,
+            #memory.critical,
+            #disk.critical {
+                color: ${color "warning"};
+            }
+
+            /* ========================================
+               TOOLTIP
+               ======================================== */
+
+            tooltip {
+                background: ${color "surface"};
+                color: ${color "foreground"};
+                border: 1px solid ${color "separator"};
+                border-radius: 8px;
+                padding: 6px;
+            }
         '';
     };
 }

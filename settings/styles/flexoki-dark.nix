@@ -42,6 +42,8 @@
             secondary = "base0A";
             special = "base0E";
             warning = "base08";
+            surface = "base01";
+            separator = "base02";
         };
     };
 }

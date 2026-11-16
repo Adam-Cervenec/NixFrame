@@ -313,8 +313,8 @@ in
                 background: transparent;
                 color: ${color "base04"};
                 padding: 0 9px;
-                margin: 0 2px;
-                border-radius: 8px;
+                margin: 6px 2px;
+                border-radius: 6px;
                 font-weight: 500;
                 transition: all 200ms ease-in-out;
             }
@@ -325,11 +325,11 @@ in
             }
 
             #workspaces button.active {
-                background: ${color "primary"};
+                background: ${color "secondary"};
                 color: ${color "surface"};
                 font-weight: 900;
                 padding: 0 14px;
-                border-radius: 8px;
+                border-radius: 6px;
             }
 
             #workspaces button.urgent {

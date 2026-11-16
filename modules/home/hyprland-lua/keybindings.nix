@@ -24,6 +24,52 @@ let
         )
         + " }";
 
+    cycleLayout = ''
+        function()
+            local layouts = {
+                "scrolling",
+                "dwindle",
+                "master",
+                "monocle",
+            }
+
+            local workspace = hl.get_active_special_workspace()
+                or hl.get_active_workspace()
+
+            if not workspace then
+                hl.dispatch(hl.dsp.exec_cmd(
+                    "notify-send 'Layout' 'Workspace nenalezen'"
+                ))
+                return
+            end
+
+            local current = workspace.tiled_layout
+            local nextLayout = layouts[1]
+
+            for i, layout in ipairs(layouts) do
+                if layout == current then
+                    nextLayout = layouts[(i % #layouts) + 1]
+                    break
+                end
+            end
+
+            local selector = tostring(workspace.name)
+
+            hl.workspace_rule({
+                workspace = selector,
+                layout = nextLayout,
+            })
+
+            hl.dispatch(hl.dsp.exec_cmd(
+                "notify-send 'Layout' '"
+                .. tostring(current)
+                .. " -> "
+                .. nextLayout
+                .. "'"
+            ))
+        end
+    '';
+
     # Every binding is generated through hl.bind(keys, dispatcher, flags).
     mkBind = keys: dispatcher: flags: {
         _args = [
@@ -175,6 +221,9 @@ let
         (bind "${mod} + SHIFT + mouse_down" "hl.dsp.window.move({ workspace = \"+1\" })")
 
         (bind "${mod} + SHIFT + mouse_up" "hl.dsp.window.move({ workspace = \"-1\" })")
+
+        # Layouts
+        (bind "${mod} + tab" cycleLayout)
     ]
     ++ workspaceBinds
     ++ moveWorkspaceBinds

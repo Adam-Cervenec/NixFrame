@@ -66,6 +66,12 @@
                 };
             };
         };
+        extraLuaFiles = {
+            "layouts" = {
+                content = ./layouts.lua;
+                autoLoad = true;
+            };
+        };
         # fix some electron scaling bugs
         extraConfig = ''
             hl.config({

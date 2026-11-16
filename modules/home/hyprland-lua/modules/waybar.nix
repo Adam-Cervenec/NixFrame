@@ -30,6 +30,7 @@ in
                     "memory"
                     "disk"
                     "hyprland/submap"
+                    "custom/layout"
                 ];
                 modules-center = [ "hyprland/workspaces" ];
                 modules-right = [
@@ -123,6 +124,14 @@ in
                         " "
                         " "
                     ];
+                };
+                "custom/layout" = {
+                    exec = ''
+                        hyprctl getoption general:layout | sed -n 's/^str: //p'
+                    '';
+                    interval = 2;
+                    format = "󰕰 {}";
+                    tooltip = false;
                 };
 
                 "power-profiles-daemon" = {

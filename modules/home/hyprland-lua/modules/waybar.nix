@@ -347,6 +347,7 @@ in
             #network,
             #wireplumber,
             #language,
+            #backlight,
             #clock {
                 background: transparent;
                 color: ${color "foreground"};

@@ -14,14 +14,14 @@
         opacity = {
             terminal = 0.8;
             window = {
-                active = 0.95;
+                active = 1;
                 inactive = 0.9;
                 floatOverride = "1 override 0.8 override";
                 fullscreenOverride = "1 override 1 override";
             };
         };
 
-        gaps = 6;
+        gaps = 0;
         shadow.enable = true;
         blur.enable = true;
 

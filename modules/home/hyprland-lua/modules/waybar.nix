@@ -35,6 +35,7 @@ in
                 modules-right = [
                     "tray"
                     "battery"
+                    "backlight"
                     "power-profiles-daemon"
                     "network"
                     "wireplumber#sink"
@@ -112,6 +113,16 @@ in
                             "󰂅"
                         ];
                     };
+                };
+                "backlight" = {
+                    device = "intel_backlight";
+                    format = "{percent}% {icon}";
+                    scroll-step = 5.0;
+                    min-brightness = 5.0;
+                    format-icons = [
+                        " "
+                        " "
+                    ];
                 };
 
                 "power-profiles-daemon" = {

@@ -1,14 +1,13 @@
 {
     lib,
     pkgs,
-    cfg,
+    myHost,
     ...
 }:
 
 #define variables for paths in device.nix
 let
-    cfgNetwork = cfg.hardware.network or { };
-    cfgWol = cfg.profile.wol or { };
+    cfgNetwork = myHost.hardware.network or { };
 in
 
 {

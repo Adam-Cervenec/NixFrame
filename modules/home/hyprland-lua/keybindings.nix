@@ -284,6 +284,12 @@ let
     ++ mediaBinds
     ++ volumeBrightnessBinds;
 
+    exitSubmapBinds = [
+        (bind "Escape" "hl.dsp.submap(\"reset\")")
+        (bind "SPACE" "hl.dsp.submap(\"reset\")")
+        (bind "CTRL + code:34" "hl.dsp.submap(\"reset\")")
+    ];
+
 in
 {
     wayland.windowManager.hyprland.settings = {
@@ -323,13 +329,8 @@ in
             (bind "K" (exec "playerctl stop"))
 
             (bind "L" (exec "playerctl next"))
-
-            (bind "escape" "hl.dsp.submap(\"reset\")")
-
-            (bind "SPACE" "hl.dsp.submap(\"reset\")")
-
-            (bind "CTRL + bracketleft" "hl.dsp.submap(\"reset\")")
-        ];
+        ]
+        ++ exitSubmapBinds;
 
         # Apps
         Apps.settings.bind = [
@@ -346,11 +347,8 @@ in
             (bind "G" (exec "uwsm app -- steam"))
             (bind "B" (exec "uwsm app -- ${terminal} -e btop"))
             (bind "W" (exec "uwsm app -- waypaper"))
-
-            (bind "escape" "hl.dsp.submap(\"reset\")")
-            (bind "SPACE" "hl.dsp.submap(\"reset\")")
-            (bind "CTRL + bracketleft" "hl.dsp.submap(\"reset\")")
-        ];
+        ]
+        ++ exitSubmapBinds;
 
         # System
         System = {

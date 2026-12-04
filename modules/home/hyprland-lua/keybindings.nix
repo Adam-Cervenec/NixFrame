@@ -313,6 +313,8 @@ in
             (bind "escape" "hl.dsp.submap(\"reset\")")
 
             (bind "SPACE" "hl.dsp.submap(\"reset\")")
+
+            (bind "CTRL + bracketleft" "hl.dsp.submap(\"reset\")")
         ];
 
         # Apps
@@ -323,8 +325,17 @@ in
             (bind "C" (exec "uwsm app -- ${codeEditor}"))
             (bind "E" (exec "uwsm app -- ${fileManager}"))
 
+            (bind "N" (exec "uwsm app -- ${terminal} -e nvim"))
+            (bind "C" (exec "uwsm app -- ${terminal} -e numr"))
+            (bind "D" (exec "uwsm app -- discord"))
+            (bind "M" (exec "uwsm app -- spotify"))
+            (bind "G" (exec "uwsm app -- steam"))
+            (bind "B" (exec "uwsm app -- ${terminal} -e btop"))
+            (bind "W" (exec "uwsm app -- waypaper"))
+
             (bind "escape" "hl.dsp.submap(\"reset\")")
             (bind "SPACE" "hl.dsp.submap(\"reset\")")
+            (bind "CTRL + bracketleft" "hl.dsp.submap(\"reset\")")
         ];
 
         # System

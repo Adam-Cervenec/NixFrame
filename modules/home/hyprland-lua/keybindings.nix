@@ -102,6 +102,20 @@ let
         end
     '';
 
+    hideScratchpad = ''
+        function()
+            local workspace = hl.get_active_special_workspace()
+
+            if workspace then
+                local name = workspace.name:gsub("^special:", "")
+
+                hl.dispatch(
+                    hl.dsp.workspace.toggle_special(name)
+                )
+            end
+        end
+    '';
+
     # Every binding is generated through hl.bind(keys, dispatcher, flags).
     mkBind = keys: dispatcher: flags: {
         _args = [
@@ -223,7 +237,7 @@ let
 
         (bind "${mod} + R" "hl.dsp.submap(\"Rofi\")")
 
-        (bind "${mod} + SHIFT + S" "hl.dsp.submap(\"Scratchpad\")")
+        (bind "${mod} + code:47" "hl.dsp.submap(\"Scratchpad\")")
 
         # Window focus
         (bind "${mod} + H" "hl.dsp.focus({ direction = \"l\" })")
@@ -381,6 +395,9 @@ in
                 (bind "X" "hl.dsp.workspace.toggle_special(\"universal\")")
 
                 (bind "SHIFT + X" "hl.dsp.window.move({ workspace = \"special:universal\", follow = false })")
+
+                # Hide active scratchpad
+                (bind "code:47" hideScratchpad)
 
                 (bind "catchall" "hl.dsp.submap(\"reset\")")
             ];

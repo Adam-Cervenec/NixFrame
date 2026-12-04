@@ -336,7 +336,7 @@ in
             (bind "A" (exec "uwsm app -- ${terminal}"))
             (bind "F" (exec "uwsm app -- ${browser}"))
             (bind "O" (exec "uwsm app -- ${notes}"))
-            (bind "C" (exec "uwsm app -- ${codeEditor}"))
+            # (bind "C" (exec "uwsm app -- ${codeEditor}"))
             (bind "E" (exec "uwsm app -- ${fileManager}"))
 
             (bind "N" (exec "uwsm app -- ${terminal} -e nvim"))

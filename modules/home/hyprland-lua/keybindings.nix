@@ -239,6 +239,8 @@ let
 
         (bind "${mod} + code:47" "hl.dsp.submap(\"Scratchpad\")")
 
+        (bind "${mod} + code:48" "hl.dsp.submap(\"Groups\")")
+
         # Window focus
         (bind "${mod} + H" "hl.dsp.focus({ direction = \"l\" })")
 
@@ -400,5 +402,27 @@ in
                 (bind "catchall" "hl.dsp.submap(\"reset\")")
             ];
         };
+        # Window groups
+        Groups.settings.bind = [
+            # Toggle group
+            (bind "G" "hl.dsp.group.toggle()")
+
+            # Navigate between tabs
+            (bind "SHIFT + tab" "hl.dsp.group.prev()")
+            (bind "tab" "hl.dsp.group.next()")
+
+            # Move active window into a group
+            (bind "H" "hl.dsp.window.move({ into_group = \"l\" })")
+            (bind "J" "hl.dsp.window.move({ into_group = \"d\" })")
+            (bind "K" "hl.dsp.window.move({ into_group = \"u\" })")
+            (bind "L" "hl.dsp.window.move({ into_group = \"r\" })")
+
+            # Remove active window from group
+            (bind "Q" "hl.dsp.window.move({ out_of_group = true })")
+
+            # Toggle group lock
+            (bind "X" "hl.dsp.group.lock({ action = \"toggle\" })")
+        ]
+        ++ exitSubmapBinds;
     };
 }

@@ -38,4 +38,18 @@ in
         };
 
     };
+    wayland.windowManager.hyprland.settings.config.group.groupbar = {
+        enabled = true;
+        font_size = 16;
+
+        height = 20;
+        indicator_height = 3;
+
+        gaps_in = style.gaps;
+        gaps_out = style.gaps;
+
+        rounding = style.border.roundness.window;
+        render_titles = true;
+        gradients = true;
+    };
 }

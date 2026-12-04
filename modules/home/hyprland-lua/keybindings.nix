@@ -168,7 +168,11 @@ let
         (bind "${mod} + RETURN" (exec "uwsm app -- ${terminal}"))
 
         # Operations
-        (bind "${mod} + Q" "hl.dsp.window.kill()")
+        # Gracefully close the active window
+        (bind "${mod} + Q" "hl.dsp.window.close()")
+
+        # Force-kill an unresponsive application
+        (bind "${mod} + SHIFT + Q" "hl.dsp.window.kill()")
 
         (bind "${mod} + F" "hl.dsp.window.fullscreen({ action = \"toggle\" })")
 

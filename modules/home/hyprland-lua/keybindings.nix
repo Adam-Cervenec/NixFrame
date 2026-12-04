@@ -24,6 +24,38 @@ let
         )
         + " }";
 
+    # Scratchpad helper
+    scratchpad =
+        keys: name: command: width: height:
+        bind keys ''
+            function()
+                local name = ${builtins.toJSON name}
+                local target = "special:" .. name
+                local workspace = hl.get_workspace(target)
+
+                if workspace and #hl.get_workspace_windows(workspace) > 0 then
+                    hl.dispatch(
+                        hl.dsp.workspace.toggle_special(name)
+                    )
+                else
+                    hl.dispatch(
+                        hl.dsp.exec_cmd(
+                            ${builtins.toJSON command},
+                            {
+                                workspace = target,
+                                float = true,
+                                center = true,
+                                size = {
+                                    "monitor_w*${toString width}",
+                                    "monitor_h*${toString height}"
+                                }
+                            }
+                        )
+                    )
+                end
+            end
+        '';
+
     cycleLayout = ''
         function()
             local layouts = {
@@ -191,6 +223,8 @@ let
 
         (bind "${mod} + R" "hl.dsp.submap(\"Rofi\")")
 
+        (bind "${mod} + SHIFT + S" "hl.dsp.submap(\"Scratchpad\")")
+
         # Window focus
         (bind "${mod} + H" "hl.dsp.focus({ direction = \"l\" })")
 
@@ -319,6 +353,23 @@ in
                 (bind "R" (exec "uwsm app -- rofi -show run"))
                 (bind "S" (exec "uwsm app -- rofi -show ssh"))
                 (bind "C" (exec "uwsm app -- rofi -show calc"))
+
+                (bind "catchall" "hl.dsp.submap(\"reset\")")
+            ];
+        };
+        Scratchpad = {
+            onDispatch = "reset";
+
+            settings.bind = [
+                (scratchpad "A" "terminal" terminal 0.8 0.7)
+                (scratchpad "C" "calculator" "${terminal} -e numr" 0.3 0.5)
+                (scratchpad "E" "explorer" fileManager 0.75 0.75)
+                (scratchpad "B" "btop" "${terminal} -e btop" 0.85 0.8)
+                (scratchpad "N" "neovim" "${terminal} -e nvim" 0.9 0.9)
+
+                (bind "X" "hl.dsp.workspace.toggle_special(\"universal\")")
+
+                (bind "SHIFT + X" "hl.dsp.window.move({ workspace = \"special:universal\", follow = false })")
 
                 (bind "catchall" "hl.dsp.submap(\"reset\")")
             ];

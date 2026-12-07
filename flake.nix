@@ -1,5 +1,5 @@
 {
-    description = "My NixOS dotfiles";
+    description = "NixFrame";
 
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -23,20 +23,26 @@
         }@inputs:
 
         let
+            nixDir = ./src/nix;
+            hostsDir = nixDir + "/hosts";
+            modulesDir = nixDir + "/modules";
+
             lib = nixpkgs.lib;
-            myLib = import ./lib { inherit lib; };
+            myLib = import (nixDir + "/lib") { inherit lib; };
 
             hosts = lib.filter (
                 host:
-                builtins.pathExists ./hosts/${host}/host.nix
-                && builtins.pathExists ./hosts/${host}/hardware-configuration.nix
-            ) (builtins.attrNames (builtins.readDir ./hosts));
+                builtins.pathExists (hostsDir + "/${host}/host.nix")
+                && builtins.pathExists (hostsDir + "/${host}/hardware-configuration.nix")
+            ) (builtins.attrNames (builtins.readDir hostsDir));
 
             mkHost =
                 hostName:
 
                 let
-                    host = import ./hosts/${hostName}/host.nix;
+                    hostDir = hostsDir + "/${hostName}";
+                    disksPath = hostDir + "/disks.nix";
+                    host = import (hostDir + "/host.nix");
 
                     myHost = lib.foldl' lib.recursiveUpdate { } ((map import host.settings) ++ [ host ]);
 
@@ -52,16 +58,16 @@
 
                     modules = [
 
-                        ./hosts/${hostName}/hardware-configuration.nix
-                        #./hosts/${hostName}/configuration.nix
+                        (hostDir + "/hardware-configuration.nix")
+                        #(hostDir + "/configuration.nix")
 
-                        ./modules/system/default.nix
-                        ./modules/hardware/default.nix
-                        ./modules/os/default.nix
+                        (modulesDir + "/system/default.nix")
+                        (modulesDir + "/hardware/default.nix")
+                        (modulesDir + "/os/default.nix")
 
                         stylix.nixosModules.stylix
                     ]
-                    ++ lib.optional (builtins.pathExists ./hosts/${hostName}/disks.nix) ./hosts/${hostName}/disks.nix
+                    ++ lib.optional (builtins.pathExists disksPath) disksPath
                     ++ [
 
                         home-manager.nixosModules.home-manager
@@ -81,8 +87,8 @@
                                 users.${myHost.machine.username} = {
                                     home.stateVersion = myHost.machine.homeVersion;
                                     imports = [
-                                        #./hosts/${hostName}/home.nix
-                                        ./modules/home/default.nix
+                                        #(hostDir + "/home.nix")
+                                        (modulesDir + "/home/default.nix")
                                         inputs.nixvim.homeModules.nixvim
                                     ];
                                     nixpkgs = {

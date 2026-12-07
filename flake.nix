@@ -62,7 +62,6 @@
                         stylix.nixosModules.stylix
                     ]
                     ++ lib.optional (builtins.pathExists ./hosts/${hostName}/disks.nix) ./hosts/${hostName}/disks.nix
-                    ++ map (r: ./roles/system/${r}.nix) myHost.roles.system
                     ++ [
 
                         home-manager.nixosModules.home-manager
@@ -85,9 +84,7 @@
                                         #./hosts/${hostName}/home.nix
                                         ./modules/home/default.nix
                                         inputs.nixvim.homeModules.nixvim
-                                    ]
-                                    ++ map (r: ./roles/home/${r}.nix) myHost.roles.home;
-
+                                    ];
                                     nixpkgs = {
                                         config.allowUnfree = myHost.machine.unfreePkgs;
                                     };

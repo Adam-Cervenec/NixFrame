@@ -21,14 +21,6 @@
     settings = [
         ../../settings/profiles/adam.nix
         ../../settings/styles/flexoki-dark.nix
-        ../../settings/presets/workstation.nix
-    ];
-
-    roles.system = [
-        "wol"
-    ];
-
-    roles.home = [
     ];
 
     hardware = {

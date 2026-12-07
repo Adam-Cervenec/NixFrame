@@ -37,20 +37,6 @@
         ../../settings/profiles/server.nix
     ];
 
-    # Additional system roles to enable.
-    # Roles are located in nixos/roles/system.
-    # You can also create your own roles in this directory.
-    roles.system = [
-
-    ];
-
-    # Additional home manager roles to enable.
-    # Roles are located in nixos/roles/home.
-    # You can also create your own roles in this directory.
-    roles.home = [
-
-    ];
-
     hardware = {
         # Enable every GPU present in this machine
         gpu.nvidia = false;

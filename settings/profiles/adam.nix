@@ -58,6 +58,8 @@
 
             # nixvim
             "ripgrep"
+
+            "brightnessctl"
         ];
 
         modules = {

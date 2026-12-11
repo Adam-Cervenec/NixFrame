@@ -1,4 +1,5 @@
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,6 +10,20 @@ typedef enum { COMMAND_HELP, COMMAND_INIT, COMMAND_REBUILD } Command;
 
 bool initHost(const char *hostname);
 void rebuildHost(const char *hostname);
+static Command parseArguments(int argc, char **argv);
+static void executeCommand(Command cmd, const char *hostname);
+
+int main(int argc, char **argv) {
+    Command cmd = parseArguments(argc, argv);
+    if (cmd == COMMAND_HELP) {
+        printf("%s", HELP_TEXT);
+        return 0;
+    }
+
+    executeCommand(cmd, argv[2]);
+
+    return 0;
+}
 
 static Command parseArguments(int argc, char **argv) {
     if (argc < 2) {
@@ -56,24 +71,19 @@ static void executeCommand(Command cmd, const char *hostname) {
         break;
     }
 }
-
-int main(int argc, char **argv) {
-    Command cmd = parseArguments(argc, argv);
-    if (cmd == COMMAND_HELP) {
-        printf("%s", HELP_TEXT);
-        return 0;
-    }
-
-    executeCommand(cmd, argv[2]);
-
-    return 0;
-}
-
 bool initHost(const char *hostname) {
     printf("Init host %s\n", hostname);
     if ((strcmp(hostname, "")) == 0) {
         fprintf(stderr, "Invalid hostname");
         exit(1);
+    }
+    if(hostname[0] == '-')
+    for (size_t i = 0; i < strlen(hostname); i++) {
+        if (hostname[i] < 'A' || hostname[i] > 'Z' || hostname[i] < 'a' ||
+              hostname[i] > 'z' || hostname[i] != '-') {
+            fprintf(stderr, "Invalid hostname");
+            exit(1);
+        }
     }
     return true;
 }

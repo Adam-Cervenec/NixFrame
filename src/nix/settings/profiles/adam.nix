@@ -97,6 +97,8 @@
             docker.enable = true;
             ollama.enable = false;
             steam.enable = true;
+            gta-vi.enable = true;
+            zram.enable = true;
         };
 
         musicPlayer.path = "~/Music";
